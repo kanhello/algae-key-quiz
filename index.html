@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>แบบทดสอบ Dichotomous Key: สาหร่าย (Algae)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-hover: #115e59;
+      --primary-soft: #f0fdfa;
+      --primary-border: #99f6e4;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --success: #15803d;
+      --success-soft: #f0fdf4;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Noto Sans Thai", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 48px;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 22px 20px;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 20px rgba(15, 118, 110, 0.18);
+    }
+
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 1.4rem;
+      line-height: 1.35;
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 0.94rem;
+      opacity: 0.95;
+    }
+
+    .sticky-bar {
+      position: sticky;
+      top: 8px;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+
+    .sticky-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .progress-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .progress-text {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .answered-text {
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0f766e, #14b8a6);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .btn-key {
+      appearance: none;
+      border: 1px solid var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-key:hover { background: #ccfbf1; }
+
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 14px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      transition: border-color 0.2s;
+    }
+
+    .card.has-error {
+      border-color: var(--danger);
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+    }
+
+    .shared-image-card {
+      padding: 14px;
+    }
+
+    .image-wrap {
+      position: relative;
+      text-align: center;
+      background: #f8fafc;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+    }
+
+    .image-wrap img {
+      display: block;
+      width: 100%;
+      max-height: 320px;
+      object-fit: contain;
+      cursor: zoom-in;
+      background: #f8fafc;
+    }
+
+    .zoom-chip {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      background: rgba(15, 23, 42, 0.72);
+      color: #fff;
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    .image-caption {
+      margin: 8px 0 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .img-missing {
+      padding: 26px 16px;
+      border: 2px dashed #cbd5e1;
+      border-radius: 12px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      background: #f8fafc;
+      text-align: center;
+    }
+
+    .question-step {
+      animation: fadeSlide 0.2s ease;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .q-badge {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      border: 1px solid var(--primary-border);
+    }
+
+    .q-text {
+      font-size: 1.06rem;
+      font-weight: 600;
+      margin: 0 0 12px;
+    }
+
+    .q-hint {
+      font-size: 0.88rem;
+      color: var(--muted);
+      background: #f8fafc;
+      border-left: 3px solid var(--primary);
+      padding: 8px 12px;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 12px;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 14px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.15s;
+      background: #fff;
+    }
+
+    .option-item:hover {
+      border-color: #94a3b8;
+      background: #f8fafc;
+    }
+
+    .option-item.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      font-weight: 600;
+    }
+
+    .option-item input[type="radio"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .alert {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.93rem;
+      margin-bottom: 14px;
+      font-weight: 500;
+    }
+
+    .alert.show { display: block; }
+    .alert-error {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+    }
+    .alert-warn {
+      background: #fffbeb;
+      color: #92400e;
+      border: 1px solid #fde68a;
+    }
+
+    .nav-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-nav {
+      flex: 1;
+      appearance: none;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 14px 16px;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-nav:hover:not(:disabled) {
+      background: #f8fafc;
+      border-color: #94a3b8;
+    }
+
+    .btn-primary {
+      flex: 2;
+      appearance: none;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 20px;
+      background: var(--primary);
+      color: #fff;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 6px 16px rgba(15, 118, 110, 0.25);
+      transition: background 0.15s;
+    }
+
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-primary:disabled,
+    .btn-nav:disabled { opacity: 0.65; cursor: not-allowed; }
+
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 2.5px solid rgba(255, 255, 255, 0.4);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: none;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .result-card {
+      text-align: center;
+      padding: 28px 20px;
+    }
+
+    .score-circle {
+      width: 118px;
+      height: 118px;
+      border-radius: 50%;
+      background: var(--primary-soft);
+      border: 4px solid var(--primary);
+      color: var(--primary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 14px auto 18px;
+    }
+
+    .score-num {
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .score-total {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .review-item {
+      text-align: left;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      margin-top: 12px;
+      background: #f8fafc;
+    }
+
+    .review-item.correct {
+      background: var(--success-soft);
+      border-color: #bbf7d0;
+    }
+
+    .review-item.wrong {
+      background: var(--danger-soft);
+      border-color: #fecaca;
+    }
+
+    .review-status {
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 4px;
+    }
+
+    .review-item.correct .review-status { color: var(--success); }
+    .review-item.wrong .review-status { color: var(--danger); }
+
+    .btn-secondary {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 11px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 18px;
+    }
+
+    /* Modal ซูมรูปภาพเต็มจอ */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.88);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal.open { display: flex; }
+
+    .modal-close {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.92);
+      color: #0f172a;
+      font-size: 1.5rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .modal img {
+      max-width: 96vw;
+      max-height: 78vh;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #fff;
+    }
+
+    .modal-missing {
+      background: #fff;
+      color: var(--text);
+      padding: 24px;
+      border-radius: 12px;
+      text-align: center;
+      max-width: 420px;
+    }
+
+    .modal-footer {
+      margin-top: 12px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      color: #fff;
+      font-size: 0.9rem;
+    }
+
+    .modal-footer a {
+      color: #99f6e4;
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <h1 id="quiz-title"></h1>
+      <p id="quiz-subtitle"></p>
+    </header>
+
+    <div id="quiz-screen">
+      <div class="sticky-bar">
+        <div class="sticky-top">
+          <div class="progress-meta">
+            <span class="progress-text" id="progress-text">ข้อ 1 / 5</span>
+            <span class="answered-text" id="answered-text">ตอบแล้ว 0 / 5 ข้อ</span>
+          </div>
+          <button type="button" class="btn-key" id="zoom-btn">ขยายรูป</button>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <!-- รูปเดียวแสดงคู่ไปกับทุกหน้าข้อสอบ (โหลดครั้งเดียว ไม่กระพริบเวลาเปลี่ยนข้อ) -->
+      <section class="card shared-image-card" id="shared-image-card">
+        <div class="image-wrap" id="shared-image-wrap"></div>
+        <p class="image-caption hidden" id="shared-image-caption"></p>
+      </section>
+
+      <form id="quiz-form" novalidate>
+        <div id="question-stage"></div>
+
+        <div id="form-alert" class="alert alert-error"></div>
+
+        <div class="nav-row">
+          <button type="button" class="btn-nav hidden" id="prev-btn">ย้อนกลับ</button>
+          <button type="button" class="btn-primary" id="next-btn">ถัดไป</button>
+          <button type="submit" class="btn-primary hidden" id="submit-btn">
+            <span class="spinner" id="submit-spinner"></span>
+            <span id="submit-label">ส่งคำตอบ</span>
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <section id="result-screen" class="card result-card hidden"></section>
+  </div>
+
+  <!-- Modal สำหรับซูมรูปภาพ -->
+  <div class="modal" id="img-modal" role="dialog" aria-modal="true">
+    <button type="button" class="modal-close" id="modal-close" aria-label="ปิด">&times;</button>
+    <img id="modal-img" alt="ภาพขยาย">
+    <div id="modal-missing" class="modal-missing hidden"></div>
+    <div class="modal-footer">
+      <span id="modal-caption"></span>
+      <a id="modal-open-tab" target="_blank" rel="noopener">เปิดรูปเต็มจอ</a>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // [จุดแก้ไขที่ 1] วาง Web App URL จาก Google Apps Script (ที่ลงท้ายด้วย /exec)
+    // =========================================================================
+    const APPS_SCRIPT_URL = 'PUT_YOUR_APPS_SCRIPT_URL_HERE';
+
+    // =========================================================================
+    // [จุดแก้ไขที่ 2] ตั้งค่าทั่วไป และ "รูปภาพเดียว" ที่ใช้ร่วมกันทุกหน้าข้อสอบ
+    //   - วางไฟล์รูปเดียวไว้ในโฟลเดอร์ images/ แล้วแก้ชื่อไฟล์ตรง sharedImage ให้ตรงกัน
+    //   - ถ้าไม่มีรูปเลย ให้แก้ sharedImage เป็น ''
+    // =========================================================================
+    const QUIZ_SETTINGS = {
+      title: 'แบบทดสอบ Dichotomous Key: สาหร่าย (Algae)',
+      subtitle: 'สังเกตภาพประกอบด้านบนแล้วตอบคำถามทีละข้อ (แตะที่รูปเพื่อขยายได้)',
+      sharedImage: 'images/algae.jpg',
+      sharedImageCaption: 'ภาพประกอบสำหรับใช้จำแนกสาหร่ายในทุกข้อ',
+      showScoreAfterSubmit: true,    // true = แสดงคะแนนทันทีหลังส่ง | false = ขึ้นแค่ส่งสำเร็จ
+      showAnswersAfterSubmit: true   // true = แสดงเฉลยหลังส่ง | false = ซ่อนเฉลยกันเพื่อนลอก
+    };
+
+    // =========================================================================
+    // [จุดแก้ไขที่ 3] คำถาม ตัวเลือก และเฉลยทั้ง 5 ข้อ (ทุกข้อใช้รูปจาก sharedImage ด้านบนร่วมกัน)
+    //   - hint: จุดสังเกตเฉพาะข้อนั้น (ถ้าไม่ต้องการใส่ ให้เว้นว่างเป็น '')
+    //   - answer: เลขลำดับตัวเลือกที่ถูก เริ่มนับจาก 0 (0=ก., 1=ข., 2=ค.)
+    // =========================================================================
+    const QUESTIONS = [
+      {
+        question: 'หากสำรวจสาหร่ายแล้วพบลักษณะตามลำดับในคีย์ดังนี้ ไม่มี flagella สิ่งมีชีวิตหลายเซลล์ ผนังเซลล์ไม่มีสาร alginic acid มีรงควัตถุ phycoerythrin จัดเป็นสาหร่ายชนิดใด',
+        hint: '',
+        options: [
+          'ก. Laminaria sp.',
+          'ข. Porphyra sp.',
+          'ค. Chara sp.'
+        ],
+        answer: 1,
+        explanation: ''
+      },
+      {
+        question: 'สิ่งมีชีวิตในข้อใดที่แยกออกจากกันได้ด้วยเกณฑ์ มี flagella 2 เส้น และ ไม่มี flagella ตามคีย์ข้อ 1',
+        hint: '',
+        options: [
+          'ก. Dinobryon sp. กับ Chlorella sp.',
+          'ข. Spirogyra sp. กับ Chara sp.',
+          'ค. Porphyra sp. กับ Laminaria sp.'
+        ],
+        answer: 0,
+        explanation: ''
+      },
+      {
+        question: 'หากเริ่มจำแนกจาก 1ข 2ข 3ข 4ข แล้วเลือก 5ก จะระบุได้ว่าเป็นสาหร่ายชนิดใด',
+        hint: '',
+        options: [
+          'ก. Chlorella sp.',
+          'ข. Chara sp.',
+          'ค. Spirogyra sp.'
+        ],
+        answer: 2,
+        explanation: ''
+      },
+      {
+        question: 'สาหร่ายคู่ใดในภาพที่มีลักษณะร่วมกันทั้ง ไม่มี flagella และ ผนังเซลล์ไม่มีสาร alginic acid',
+        hint: '',
+        options: [
+          'ก. Dinobryon sp. กับ Laminaria sp.',
+          'ข. Spirogyra sp. กับ Chara sp.',
+          'ค. Chlorella sp. กับ Laminaria sp.'
+        ],
+        answer: 1,
+        explanation: ''
+      },
+      {
+        question: 'คีย์ข้อใดบ้างที่ใช้ระบุ Porphyra sp.',
+        hint: '',
+        options: [
+          'ก. 1ข 2ข 3ก',
+          'ข. 1ข 2ข 3ข 4ก',
+          'ค. 1ข 2ข 3ข 4ข 5ก'
+        ],
+        answer: 1,
+        explanation: ''
+      }
+    ];
+
+    // ===================== ส่วนการทำงานของระบบ (ไม่ต้องแก้ไข) =====================
+    const elTitle = document.getElementById('quiz-title');
+    const elSubtitle = document.getElementById('quiz-subtitle');
+    const elProgress = document.getElementById('progress-text');
+    const elAnswered = document.getElementById('answered-text');
+    const elProgressFill = document.getElementById('progress-fill');
+    const elZoomBtn = document.getElementById('zoom-btn');
+    const elSharedCard = document.getElementById('shared-image-card');
+    const elSharedWrap = document.getElementById('shared-image-wrap');
+    const elSharedCaption = document.getElementById('shared-image-caption');
+    const elStage = document.getElementById('question-stage');
+    const elForm = document.getElementById('quiz-form');
+    const elAlert = document.getElementById('form-alert');
+    const elPrevBtn = document.getElementById('prev-btn');
+    const elNextBtn = document.getElementById('next-btn');
+    const elSubmitBtn = document.getElementById('submit-btn');
+    const elSpinner = document.getElementById('submit-spinner');
+    const elSubmitLabel = document.getElementById('submit-label');
+    const elQuizScreen = document.getElementById('quiz-screen');
+    const elResultScreen = document.getElementById('result-screen');
+    const elModal = document.getElementById('img-modal');
+    const elModalImg = document.getElementById('modal-img');
+    const elModalMissing = document.getElementById('modal-missing');
+    const elModalCaption = document.getElementById('modal-caption');
+    const elModalOpenTab = document.getElementById('modal-open-tab');
+    const elModalClose = document.getElementById('modal-close');
+
+    let currentStep = 0;
+    let userAnswers = QUESTIONS.map(function () { return null; });
+    let isSubmitting = false;
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function openImageModal(src, caption) {
+      elModalMissing.classList.add('hidden');
+      elModalImg.classList.remove('hidden');
+      elModalImg.onerror = function () {
+        elModalImg.classList.add('hidden');
+        elModalOpenTab.classList.add('hidden');
+        elModalMissing.textContent = 'ยังหาไฟล์รูปไม่เจอ: ' + src + ' (ตรวจสอบว่าวางไฟล์ไว้ในโฟลเดอร์ images/ ชื่อตรงกันแล้ว)';
+        elModalMissing.classList.remove('hidden');
+      };
+      elModalImg.src = src;
+      elModalImg.alt = caption || 'ภาพขยาย';
+      elModalCaption.textContent = caption || '';
+      elModalOpenTab.href = src;
+      elModalOpenTab.classList.remove('hidden');
+      elModal.classList.add('open');
+    }
+
+    function closeImageModal() {
+      elModal.classList.remove('open');
+      elModalImg.onerror = null;
+      elModalImg.src = '';
+    }
+
+    elModalClose.addEventListener('click', closeImageModal);
+    elModal.addEventListener('click', function (e) {
+      if (e.target === elModal) closeImageModal();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeImageModal();
+    });
+
+    function showAlert(msg, type) {
+      elAlert.className = 'alert show ' + (type === 'warn' ? 'alert-warn' : 'alert-error');
+      elAlert.textContent = msg;
+    }
+
+    function hideAlert() {
+      elAlert.className = 'alert';
+      elAlert.textContent = '';
+    }
+
+    function setLoading(loading) {
+      isSubmitting = loading;
+      elSubmitBtn.disabled = loading;
+      elPrevBtn.disabled = loading;
+      elSpinner.style.display = loading ? 'inline-block' : 'none';
+      elSubmitLabel.textContent = loading ? 'กำลังส่งคำตอบ...' : 'ส่งคำตอบ';
+    }
+
+    function setupSharedImage() {
+      if (!QUIZ_SETTINGS.sharedImage) {
+        elSharedCard.classList.add('hidden');
+        elZoomBtn.classList.add('hidden');
+        return;
+      }
+
+      const src = QUIZ_SETTINGS.sharedImage;
+      const caption = QUIZ_SETTINGS.sharedImageCaption || 'ภาพประกอบแบบทดสอบ';
+
+      elZoomBtn.classList.remove('hidden');
+      elZoomBtn.addEventListener('click', function () {
+        openImageModal(src, caption);
+      });
+
+      elSharedWrap.innerHTML = '';
+      const img = document.createElement('img');
+      img.src = src;
+      img.alt = caption;
+      img.addEventListener('click', function () {
+        openImageModal(src, caption);
+      });
+
+      const chip = document.createElement('span');
+      chip.className = 'zoom-chip';
+      chip.textContent = 'แตะเพื่อขยายรูป';
+
+      img.addEventListener('error', function () {
+        elSharedWrap.innerHTML = '';
+        const missing = document.createElement('div');
+        missing.className = 'img-missing';
+        missing.textContent = 'ยังไม่มีไฟล์รูป ' + src + ' (เมื่อนำไฟล์รูปเดียวมาใส่ในโฟลเดอร์ images/ รูปจะแสดงทุกหน้าอัตโนมัติ)';
+        elSharedWrap.appendChild(missing);
+      });
+
+      elSharedWrap.appendChild(img);
+      elSharedWrap.appendChild(chip);
+
+      if (QUIZ_SETTINGS.sharedImageCaption) {
+        elSharedCaption.textContent = QUIZ_SETTINGS.sharedImageCaption;
+        elSharedCaption.classList.remove('hidden');
+      } else {
+        elSharedCaption.classList.add('hidden');
+      }
+    }
+
+    function updateProgress() {
+      const total = QUESTIONS.length;
+      const answeredCount = userAnswers.filter(function (v) { return v !== null; }).length;
+      elProgress.textContent = total > 0 ? ('ข้อ ' + (currentStep + 1) + ' / ' + total) : 'ไม่มีข้อสอบ';
+      elAnswered.textContent = 'ตอบแล้ว ' + answeredCount + ' / ' + total + ' ข้อ';
+      const pct = total > 0 ? Math.round(((currentStep + 1) / total) * 100) : 0;
+      elProgressFill.style.width = pct + '%';
+    }
+
+    function updateNavButtons() {
+      const total = QUESTIONS.length;
+      const isFirst = currentStep === 0;
+      const isLast = currentStep >= total - 1;
+
+      elPrevBtn.classList.toggle('hidden', isFirst);
+      elNextBtn.classList.toggle('hidden', isLast);
+      elSubmitBtn.classList.toggle('hidden', !isLast);
+    }
+
+    function renderCurrentQuestion() {
+      hideAlert();
+      elStage.innerHTML = '';
+
+      if (QUESTIONS.length === 0) {
+        const emptyCard = document.createElement('section');
+        emptyCard.className = 'card';
+        emptyCard.textContent = 'ยังไม่มีคำถามในแบบทดสอบ กรุณาเพิ่มข้อมูลใน QUESTIONS';
+        elStage.appendChild(emptyCard);
+        elPrevBtn.classList.add('hidden');
+        elNextBtn.classList.add('hidden');
+        elSubmitBtn.classList.add('hidden');
+        updateProgress();
+        return;
+      }
+
+      const q = QUESTIONS[currentStep];
+      const savedChoice = userAnswers[currentStep];
+
+      const card = document.createElement('section');
+      card.className = 'card question-step';
+      card.id = 'current-question-card';
+
+      const badge = document.createElement('div');
+      badge.className = 'q-badge';
+      badge.textContent = 'ข้อที่ ' + (currentStep + 1) + ' จาก ' + QUESTIONS.length;
+      card.appendChild(badge);
+
+      const qTitle = document.createElement('p');
+      qTitle.className = 'q-text';
+      qTitle.textContent = q.question;
+      card.appendChild(qTitle);
+
+      if (q.hint) {
+        const hint = document.createElement('div');
+        hint.className = 'q-hint';
+        hint.textContent = 'จุดสังเกต: ' + q.hint;
+        card.appendChild(hint);
+      }
+
+      const optList = document.createElement('div');
+      optList.className = 'options';
+
+      q.options.forEach(function (optText, optIdx) {
+        const label = document.createElement('label');
+        label.className = 'option-item';
+        if (savedChoice === optIdx) {
+          label.classList.add('selected');
+        }
+
+        const radio = document.createElement('input');
+        radio.type = 'radio';
+        radio.name = 'q-current';
+        radio.value = String(optIdx);
+        radio.checked = (savedChoice === optIdx);
+
+        radio.addEventListener('change', function () {
+          userAnswers[currentStep] = optIdx;
+          optList.querySelectorAll('.option-item').forEach(function (item) {
+            item.classList.remove('selected');
+          });
+          label.classList.add('selected');
+          card.classList.remove('has-error');
+          hideAlert();
+          updateProgress();
+        });
+
+        const textSpan = document.createElement('span');
+        textSpan.textContent = optText;
+
+        label.appendChild(radio);
+        label.appendChild(textSpan);
+        optList.appendChild(label);
+      });
+
+      card.appendChild(optList);
+      elStage.appendChild(card);
+
+      updateProgress();
+      updateNavButtons();
+    }
+
+    function scrollToQuizTop() {
+      const target = document.getElementById('quiz-screen');
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function goNext() {
+      if (userAnswers[currentStep] === null) {
+        const card = document.getElementById('current-question-card');
+        if (card) card.classList.add('has-error');
+        showAlert('กรุณาเลือกคำตอบข้อนี้ก่อนกดถัดไปครับ', 'error');
+        return;
+      }
+      if (currentStep < QUESTIONS.length - 1) {
+        currentStep += 1;
+        renderCurrentQuestion();
+        scrollToQuizTop();
+      }
+    }
+
+    function goPrev() {
+      if (currentStep > 0) {
+        currentStep -= 1;
+        renderCurrentQuestion();
+        scrollToQuizTop();
+      }
+    }
+
+    elNextBtn.addEventListener('click', goNext);
+    elPrevBtn.addEventListener('click', goPrev);
+
+    function renderResult(payload, details, isDemoMode) {
+      elQuizScreen.classList.add('hidden');
+      elResultScreen.classList.remove('hidden');
+
+      let html = '';
+      if (isDemoMode) {
+        html += '<div class="alert alert-warn show">โหมดทดสอบ: ยังไม่ได้ใส่ลิงก์ APPS_SCRIPT_URL คำตอบนี้จึงยังไม่ถูกบันทึกลง Google Sheets</div>';
+      }
+
+      html += '<h2 style="margin:0 0 6px;">' + (isDemoMode ? 'สรุปผลทดลองทำข้อสอบ' : 'ส่งคำตอบเรียบร้อยแล้ว') + '</h2>';
+
+      if (QUIZ_SETTINGS.showScoreAfterSubmit) {
+        html += '<div class="score-circle">' +
+                '<span class="score-num">' + payload.score + '</span>' +
+                '<span class="score-total">เต็ม ' + payload.total + ' คะแนน</span>' +
+                '</div>';
+      } else {
+        html += '<p style="margin:18px 0;font-weight:600;color:#0f766e;">ครูได้รับคำตอบของคุณเรียบร้อยแล้ว</p>';
+      }
+
+      if (QUIZ_SETTINGS.showAnswersAfterSubmit) {
+        const hasAnyExplanation = details.some(function (d) { return Boolean(d.explanation); });
+        html += '<h3 style="text-align:left;margin:20px 0 8px;">' + (hasAnyExplanation ? 'เฉลยและคำอธิบาย' : 'เฉลยคำตอบ') + '</h3>';
+        details.forEach(function (d, idx) {
+          html += '<div class="review-item ' + (d.isCorrect ? 'correct' : 'wrong') + '">';
+          html += '<div class="review-status">ข้อ ' + (idx + 1) + ': ' + (d.isCorrect ? 'ตอบถูก' : 'ตอบผิด') + '</div>';
+          html += '<div>คำตอบของคุณ: <strong>' + escapeHtml(d.chosenText) + '</strong></div>';
+          if (!d.isCorrect) {
+            html += '<div>คำตอบที่ถูกต้อง: <strong>' + escapeHtml(d.correctText) + '</strong></div>';
+          }
+          if (d.explanation) {
+            html += '<div style="margin-top:6px;font-size:0.9rem;color:#334155;">' + escapeHtml(d.explanation) + '</div>';
+          }
+          html += '</div>';
+        });
+      }
+
+      html += '<button type="button" class="btn-secondary" id="retry-btn">กลับไปหน้าแรก / ทำใหม่</button>';
+      elResultScreen.innerHTML = html;
+
+      document.getElementById('retry-btn').addEventListener('click', function () {
+        userAnswers = QUESTIONS.map(function () { return null; });
+        currentStep = 0;
+        hideAlert();
+        elResultScreen.classList.add('hidden');
+        elQuizScreen.classList.remove('hidden');
+        renderCurrentQuestion();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    elForm.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      if (isSubmitting) return;
+
+      // หากกด Enter บนข้อที่ยังไม่ถึงข้อสุดท้าย ให้ไปข้อถัดไปแทนการส่งก่อนกำหนด
+      if (currentStep < QUESTIONS.length - 1) {
+        goNext();
+        return;
+      }
+
+      hideAlert();
+
+      const firstMissing = userAnswers.findIndex(function (v) { return v === null; });
+      if (firstMissing !== -1) {
+        if (firstMissing !== currentStep) {
+          currentStep = firstMissing;
+          renderCurrentQuestion();
+        }
+        const card = document.getElementById('current-question-card');
+        if (card) card.classList.add('has-error');
+        showAlert('กรุณาเลือกคำตอบข้อที่ ' + (firstMissing + 1) + ' ก่อนส่งคำตอบครับ', 'error');
+        scrollToQuizTop();
+        return;
+      }
+
+      let score = 0;
+      const answerStrings = [];
+      const details = [];
+
+      QUESTIONS.forEach(function (q, idx) {
+        const chosenIdx = userAnswers[idx];
+        const isCorrect = chosenIdx === q.answer;
+        if (isCorrect) score += 1;
+
+        const chosenText = q.options[chosenIdx];
+        const correctText = q.options[q.answer];
+
+        answerStrings.push(chosenText + ' (' + (isCorrect ? 'ถูก' : 'ผิด') + ')');
+        details.push({
+          isCorrect: isCorrect,
+          chosenText: chosenText,
+          correctText: correctText,
+          explanation: q.explanation || ''
+        });
+      });
+
+      const payload = {
+        name: '',   // เว้นว่างไว้เพื่อให้ใช้งานร่วมกับ Code.gs เวอร์ชันเก่าได้ด้วย
+        number: '',
+        room: '',
+        score: score,
+        total: QUESTIONS.length,
+        answers: answerStrings
+      };
+
+      // ถ้ายังไม่ได้ใส่ลิงก์ Apps Script ให้แสดงโหมดทดลองทันที
+      if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL === 'PUT_YOUR_APPS_SCRIPT_URL_HERE') {
+        renderResult(payload, details, true);
+        return;
+      }
+
+      setLoading(true);
+      try {
+        // ใช้ text/plain เพื่อหลีกเลี่ยง CORS preflight กับ Google Apps Script
+        const response = await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+
+        if (!response.ok) {
+          throw new Error('HTTP ' + response.status);
+        }
+
+        const result = await response.json();
+        if (result.status !== 'ok') {
+          throw new Error(result.message || 'ไม่สามารถบันทึกคำตอบได้');
+        }
+
+        renderResult(payload, details, false);
+      } catch (err) {
+        showAlert('ส่งคำตอบไม่สำเร็จ กรุณาลองกดส่งอีกครั้งครับ (' + err.message + ')', 'error');
+      } finally {
+        setLoading(false);
+      }
+    });
+
+    function init() {
+      document.title = QUIZ_SETTINGS.title;
+      elTitle.textContent = QUIZ_SETTINGS.title;
+      elSubtitle.textContent = QUIZ_SETTINGS.subtitle;
+      setupSharedImage();
+      renderCurrentQuestion();
+    }
+
+    init();
+  </script>
+</body>
+</html>
